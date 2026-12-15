@@ -85,6 +85,7 @@ jobs:
               const src = fs.readFileSync(`deploy/web-apps/apps/${app}/main/app.js`, "utf8");
               if (!src.includes("window.isOffline")) throw new Error(`${app}: missing window.isOffline`);
               if (!src.includes("stackDisableActions")) throw new Error(`${app}: missing stackDisableActions`);
+              if (src.includes("无法加载图片")) throw new Error(`${app}: hardcoded Chinese errorBadImageUrl must not exist`);
               console.log(`[contract] Verified ${app}/main/app.js`);
             }
             const pdfSrc = fs.readFileSync("deploy/web-apps/apps/pdfeditor/main/app.js", "utf8");
