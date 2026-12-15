@@ -188,6 +188,7 @@ require([
             // 'presentationeditor/main/app/view/TableSettings',
             // 'presentationeditor/main/app/view/TextArtSettings',
             // 'presentationeditor/main/app/view/SignatureSettings',
+            'presentationeditor/main/app/controller/Offline',
             'common/main/lib/util/utils',
             'common/main/lib/controller/Fonts',
             'common/main/lib/controller/History'

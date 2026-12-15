@@ -194,6 +194,7 @@ require([
             // 'spreadsheeteditor/main/app/view/TextArtSettings',
             // 'spreadsheeteditor/main/app/view/PivotSettings',
             // 'spreadsheeteditor/main/app/view/SignatureSettings',
+            'spreadsheeteditor/main/app/controller/Offline',
             'common/main/lib/util/utils',
             'common/main/lib/controller/Fonts',
             'common/main/lib/controller/History',
