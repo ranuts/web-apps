@@ -21,9 +21,18 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  build-component:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
+    strategy:
+      fail-fast: true
+      matrix:
+        component:
+          - common
+          - documenteditor
+          - spreadsheeteditor
+          - presentationeditor
+          - pdfeditor
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -39,18 +48,34 @@ jobs:
         working-directory: build
         run: npm ci
 
-      - name: Build web-apps (common + word/cell/slide/pdf editors)
+      - name: Build ${{ matrix.component }}
         working-directory: build
         env:
           PRODUCT_VERSION: ${{ inputs.product_version || '9.3.0.133' }}
           BUILD_NUMBER: ${{ inputs.build_number || '1' }}
-        run: |
-          npx grunt \
-            deploy-common-component \
-            deploy-documenteditor-component \
-            deploy-spreadsheeteditor-component \
-            deploy-presentationeditor-component \
-            deploy-pdfeditor-component
+        run: npx grunt deploy-${{ matrix.component }}-component
+
+      - name: Trim multilingual help bundles (unused offline)
+        run: rm -rf deploy/web-apps/apps/*/main/resources/help
+
+      - name: Upload component output
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-apps-part-${{ matrix.component }}
+          path: deploy/web-apps
+          retention-days: 1
+
+  package:
+    needs: build-component
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download all component outputs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: web-apps-part-*
+          path: deploy/web-apps
+          merge-multiple: true
 
       - name: Verify offline controllers and CSP contract
         run: |

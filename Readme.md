@@ -27,8 +27,8 @@ Outputs are generated under `deploy/web-apps/`.
 
 ### CI & Release Workflow
 Workflow: `.github/workflows/build-offline.yml`
-- **Push to `ranuts-*` branch** or **Manual `workflow_dispatch`**: builds `common`, `documenteditor`, `spreadsheeteditor`, `presentationeditor`, and `pdfeditor`, verifies offline/contract markers, and uploads `web-apps-offline.tar.gz` + `SHA256SUMS.txt` as a GitHub Actions artifact.
-- **Push tag `ranuts-v*`** (e.g. `git tag ranuts-v9.3.0.133-1 && git push origin ranuts-v9.3.0.133-1`): automatically publishes a GitHub Release with `web-apps-offline.tar.gz` and `SHA256SUMS.txt`.
+- **Push to `ranuts-*` branch** or **Manual `workflow_dispatch`**: builds `common`, `documenteditor`, `spreadsheeteditor`, `presentationeditor`, and `pdfeditor` **in parallel**, trims unused multilingual `resources/help` bundles (~93% size reduction), verifies offline/contract markers, and uploads `web-apps-offline.tar.gz` + `SHA256SUMS.txt` as a GitHub Actions artifact.
+- **Push tag `ranuts-v*`** (e.g. `git tag ranuts-v9.3.0.133-2 && git push origin ranuts-v9.3.0.133-2`): automatically publishes a GitHub Release with `web-apps-offline.tar.gz` and `SHA256SUMS.txt`.
 
 ---
 
