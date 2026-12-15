@@ -30,6 +30,9 @@ Workflow: `.github/workflows/build-offline.yml`
 - **Push to `ranuts-*` branch** or **Manual `workflow_dispatch`**: builds `common`, `documenteditor`, `spreadsheeteditor`, `presentationeditor`, and `pdfeditor` **in parallel**, trims unused multilingual `resources/help` bundles (~93% size reduction), verifies offline/contract markers, and uploads `web-apps-offline.tar.gz` + `SHA256SUMS.txt` as a GitHub Actions artifact.
 - **Push tag `ranuts-v*`** (e.g. `git tag ranuts-v9.3.0.133-2 && git push origin ranuts-v9.3.0.133-2`): automatically publishes a GitHub Release with `web-apps-offline.tar.gz` and `SHA256SUMS.txt`.
 
+### Process Changelogs
+Record every code or CI change in [`docs/changelogs/`](docs/changelogs/README.md) (`YYYY-MM-DD-<short-english-slug>.md`) and register it in `docs/changelogs/README.md` following the same 6-section convention as `ranuts/document`.
+
 ---
 
 ## web-apps
